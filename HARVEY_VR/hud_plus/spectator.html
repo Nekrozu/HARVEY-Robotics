@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HARVEY — Spectator</title>
+<style>
+body{background:#06121d;color:#e3f7ff;font:18px system-ui;margin:0;padding:24px}main{max-width:1300px;margin:auto}
+h1{letter-spacing:.12em;color:#61dffb}a{color:#8eeeff}button,select{font:18px system-ui;background:#103448;color:white;border:1px solid #397b92;padding:12px;border-radius:8px;margin:5px}
+.stage{min-height:380px;display:grid;place-items:center;border:1px solid #246078;border-radius:16px;background:radial-gradient(#102b3b,#02090e);padding:20px}
+canvas{width:min(100%,960px);height:auto;display:block}.note{color:#b7cbd6}#link{color:#66e5b8}.cards{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px}.card{background:#0c2434;padding:16px;border-radius:10px;flex:1;min-width:220px}
+</style><main>
+<h1>HARVEY // LIVE DEMO</h1>
+<p>Read-only audience view. This page does not control the robot or use your microphone.</p>
+<label>View <select id="view"><option value="operator">Operator HUD mirror</option><option value="robot">Robot camera</option></select></label>
+<button id="fullscreen">Fullscreen</button><button id="audio">Enable reply audio</button>
+<a href="https://horizon.meta.com/casting" target="_blank" rel="noopener">Cast full Quest view</a>
+<p class="note">The local HUD mirror includes HARVEY's camera and graphics. Quest room passthrough is not included here. Use Meta casting for the complete headset view on supported headsets.</p>
+<p id="link">Waiting for operator…</p><div class="stage"><canvas id="screen" width="640" height="480"></canvas></div>
+<div class="cards"><div class="card"><b>Robot</b><p id="robot">Waiting…</p></div><div class="card"><b>Target / AI</b><p id="target">Waiting…</p></div><div class="card"><b>Conversation</b><p id="conversation">No headset voice reply yet.</p></div></div>
+</main><script>
+"use strict";
+const canvas=document.querySelector('#screen'),ctx=canvas.getContext('2d');
+let audioContext=null,lastReply=0,audioEnabled=false;
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function frameLoop(){while(true){
+  const operator=document.querySelector('#view').value==='operator';
+  try{
+    const response=await fetch(operator?'/operator-frame.jpg':'/frame.jpg',{cache:'no-store',signal:AbortSignal.timeout(1500)});
+    if(!response.ok)throw Error(operator?'Waiting: operator must check Share HUD and enter the headset view.':'Robot camera unavailable');
+    const bitmap=await createImageBitmap(await response.blob());
+    if(canvas.width!==bitmap.width||canvas.height!==bitmap.height){canvas.width=bitmap.width;canvas.height=bitmap.height;}
+    ctx.drawImage(bitmap,0,0);bitmap.close();document.querySelector('#link').textContent=operator?'LIVE · Operator HUD panel':'LIVE · Robot camera';
+  }catch(e){ctx.fillStyle='#07131f';ctx.fillRect(0,0,canvas.width,canvas.height);document.querySelector('#link').textContent=e.message;}
+  await sleep(250);
+}}
+async function statusLoop(){while(true){try{
+  const response=await fetch('/hud/status',{cache:'no-store',signal:AbortSignal.timeout(1500)});
+  if(!response.ok)throw Error('Status unavailable');const data=await response.json();
+  document.querySelector('#robot').textContent=data.mode+(data.hold_latched?' · HOLD LATCHED':'');
+  const target=data.vision?.targets;
+  document.querySelector('#target').textContent=target?.selected?'Selected #'+target.selected.id+' '+target.selected.label:target?.target_lost?'Selected target lost':data.vision?.status||'AI unavailable';
+  const media=data.media||{};
+  document.querySelector('#conversation').textContent=(media.transcript?'YOU: '+media.transcript+'\n':'')+(media.reply?'HARVEY: '+media.reply:data.last_speech||'');
+  if(audioEnabled&&media.reply_id&&media.reply_id!==lastReply){
+    lastReply=media.reply_id;
+    const sound=await fetch('/audio/reply.wav?id='+lastReply);
+    if(sound.ok){const buffer=await audioContext.decodeAudioData(await sound.arrayBuffer());
+      const source=audioContext.createBufferSource();source.buffer=buffer;source.connect(audioContext.destination);source.start();}
+  }
+}catch(e){}await sleep(1000);}}
+document.querySelector('#audio').onclick=async()=>{
+  if(!audioContext)audioContext=new (window.AudioContext||window.webkitAudioContext)();
+  await audioContext.resume();audioEnabled=!audioEnabled;
+  document.querySelector('#audio').textContent=audioEnabled?'Reply audio enabled':'Enable reply audio';
+};
+document.querySelector('#fullscreen').onclick=()=>document.documentElement.requestFullscreen().catch(()=>{});
+frameLoop();statusLoop();
+</script></html>

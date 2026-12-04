@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>HARVEY Face</title>
+<style>
+:root{color-scheme:dark;--ink:#a3ffd7;--soft:#4bcaa2;--bg:#030907}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg)}
+body{font-family:system-ui,sans-serif;color:var(--ink);user-select:none;touch-action:manipulation}
+.face{position:relative;width:100%;height:100%;display:grid;place-items:center;
+ background:radial-gradient(ellipse at 50% 52%,#0c2119 0%,#030907 68%)}
+.mark{position:absolute;top:7%;left:0;width:100%;text-align:center;font-size:clamp(12px,3.2vh,24px);letter-spacing:.38em;opacity:.5;padding-left:.38em}
+.assembly{width:min(77vw,128vh);height:57vh;position:relative;transform:translateY(3vh);animation:breathe 5s ease-in-out infinite}
+.eyes{position:absolute;top:3%;left:0;width:100%;height:65%;display:flex;justify-content:space-between;align-items:center;gap:20%}
+.eye{width:37%;height:100%;position:relative;filter:drop-shadow(0 0 12px #58f7ba35);transition:transform .32s}
+.lid{position:absolute;inset:0;background:var(--ink);border-radius:34%;transform-origin:50% 50%;transition:border-radius .3s;animation:blink 6.7s infinite}
+.pupil{position:absolute;width:30%;height:40%;left:35%;top:30%;border-radius:30%;background:#061a12;transform:translate(var(--look-x,0px),var(--look-y,0px));transition:transform .18s ease-out}
+.glint{position:absolute;width:15%;height:14%;left:15%;top:12%;border-radius:50%;background:#fff;opacity:.35}
+.mouth{position:absolute;left:35%;bottom:0;width:30%;height:6%;border-radius:50px;background:var(--soft);opacity:.85;transition:all .3s;display:flex;justify-content:center;align-items:center;gap:7%}
+.mouth span{display:none;width:8%;height:100%;border-radius:10px;background:var(--ink)}
+.cheek{position:absolute;top:72%;width:11%;height:3%;border-radius:12px;background:var(--soft);opacity:.16}
+.cheek.left{left:3%}.cheek.right{right:3%}
+body[data-mode=happy] .lid{border-radius:60% 60% 24% 24%;clip-path:polygon(0 0,100% 0,100% 72%,90% 47%,72% 29%,50% 23%,28% 29%,10% 47%,0 72%)}
+body[data-mode=happy] .mouth{height:17%;bottom:-3%;background:transparent;border:clamp(4px,1.6vh,14px) solid var(--soft);border-top:0;border-radius:0 0 100px 100px}
+body[data-mode=happy] .cheek{opacity:.55}
+body[data-mode=focused] .eye.left{transform:rotate(9deg) scaleY(.83)}
+body[data-mode=focused] .eye.right{transform:rotate(-9deg) scaleY(.83)}
+body[data-mode=focused] .mouth{width:22%;left:39%;height:4%}
+body[data-mode=talking] .mouth{height:21%;bottom:-7%;background:transparent;opacity:1}
+body[data-mode=talking] .mouth span{display:block;animation:talk .8s ease-in-out infinite alternate}
+body[data-mode=talking] .mouth span:nth-child(2){animation-delay:-.45s}
+body[data-mode=talking] .mouth span:nth-child(3){animation-delay:-.15s}
+body[data-mode=talking] .mouth span:nth-child(4){animation-delay:-.6s}
+body[data-mode=talking] .mouth span:nth-child(5){animation-delay:-.3s}
+body[data-mode=sleep] .lid{transform:scaleY(.08);animation:none;opacity:.45}
+body[data-mode=sleep] .pupil,body[data-mode=sleep] .glint{display:none}
+body[data-mode=sleep] .mouth{width:12%;left:44%;height:4%;opacity:.35}
+.tools{position:fixed;bottom:12px;left:12px;right:12px;display:flex;justify-content:center;gap:7px;flex-wrap:wrap;z-index:5;transition:opacity .4s}
+.tools.hidden{opacity:0;pointer-events:none}button{font:600 13px system-ui;color:#d7ffed;background:#12271fe8;border:1px solid #3f725d;border-radius:8px;padding:9px 12px;cursor:pointer}
+button.active{background:#a3ffd7;color:#071b12}#wake{position:fixed;right:0;bottom:0;width:55px;height:55px;border:0;background:transparent;color:#6a9b86;font-size:24px;z-index:6;opacity:.3}
+#help{position:fixed;inset:0;background:#030907ed;z-index:10;padding:6vh 7vw;overflow:auto;user-select:text;line-height:1.6}
+#help[hidden]{display:none}#help h1{margin-top:0;font-size:clamp(22px,5vh,38px)}#help p{max-width:65ch;font-size:clamp(14px,2.8vh,20px)}
+@keyframes blink{0%,44%,47%,100%{transform:scaleY(1)}45.2%,46%{transform:scaleY(.07)}}
+@keyframes breathe{0%,100%{transform:translateY(3vh)}50%{transform:translateY(2vh)}}
+@keyframes talk{0%{transform:scaleY(.22)}45%{transform:scaleY(.9)}100%{transform:scaleY(.35)}}
+@media(prefers-reduced-motion:reduce){.assembly,.lid,.mouth span{animation:none!important}}
+</style>
+<body data-mode="neutral">
+<main class="face" aria-label="HARVEY animated robot face">
+  <div class="mark">HARVEY</div>
+  <div class="assembly">
+    <div class="eyes">
+      <div class="eye left"><div class="lid"><div class="pupil"></div><div class="glint"></div></div></div>
+      <div class="eye right"><div class="lid"><div class="pupil"></div><div class="glint"></div></div></div>
+    </div>
+    <div class="cheek left"></div><div class="cheek right"></div>
+    <div class="mouth"><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+</main>
+<div class="tools" id="tools">
+  <button data-expression="neutral" class="active">1 · Neutral</button>
+  <button data-expression="happy">2 · Happy</button>
+  <button data-expression="focused">3 · Focused</button>
+  <button data-expression="talking">4 · Talking</button>
+  <button data-expression="sleep">5 · Sleep</button>
+  <button id="fullscreen">Fullscreen · F</button>
+  <button id="helpButton">Help · H</button><button id="autoFace">Auto: ON</button>
+</div>
+<button id="wake" aria-label="Show face controls">⋯</button>
+<section id="help" hidden>
+  <h1>HARVEY face display</h1>
+  <p>Move this browser window onto HARVEY’s small screen, then press <b>F</b> or select Fullscreen. If the browser blocks fullscreen, use its built-in fullscreen key <b>F11</b>.</p>
+  <p>Keys <b>1–5</b> select Neutral, Happy, Focused, Talking and Sleep. The talking expression is a manual animation; it does not play audio or indicate speech recognition.</p>
+  <p>The controls hide after a few seconds. Move the pointer, tap the bottom-right corner, or press <b>H</b> to reveal help. Press <b>Escape</b> to close help or leave fullscreen.</p>
+  <p>This face reads local voice state from the running HARVEY server in Auto mode. It does not open a camera or serial port. Expressions are decorative indicators of listening, thinking and speaking.</p>
+  <button id="closeHelp">Back to face</button>
+</section>
+<script>
+"use strict";
+const tools=document.querySelector('#tools');
+const help=document.querySelector('#help');
+const expressions=['neutral','happy','focused','talking','sleep'];
+let hideTimer;
+let automaticFace=true;
+function showTools(){
+  tools.classList.remove('hidden');
+  clearTimeout(hideTimer);
+  hideTimer=setTimeout(()=>tools.classList.add('hidden'),4500);
+}
+function mode(value){
+  if(!expressions.includes(value))return;
+  document.body.dataset.mode=value;
+  for(const button of document.querySelectorAll('[data-expression]')){
+    button.classList.toggle('active',button.dataset.expression===value);
+  }
+}
+async function fullscreen(){
+  try{
+    if(document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+    tools.classList.add('hidden');
+  }catch(e){showTools();document.querySelector('#fullscreen').textContent='Use browser fullscreen: F11';}
+}
+function toggleHelp(){help.hidden=!help.hidden;showTools();}
+for(const button of document.querySelectorAll('[data-expression]')){
+  button.onclick=()=>{mode(button.dataset.expression);showTools();};
+}
+document.querySelector('#autoFace').onclick=()=>{
+  automaticFace=!automaticFace;
+  document.querySelector('#autoFace').textContent='Auto: '+(automaticFace?'ON':'OFF');
+  showTools();
+};
+document.querySelector('#fullscreen').onclick=fullscreen;
+document.querySelector('#wake').onclick=showTools;
+document.querySelector('#helpButton').onclick=toggleHelp;
+document.querySelector('#closeHelp').onclick=()=>{help.hidden=true;showTools();};
+window.addEventListener('keydown',event=>{
+  const key=event.key.toLowerCase();
+  if(event.ctrlKey||event.metaKey||event.altKey)return;
+  if(key==='f'){event.preventDefault();fullscreen();}
+  if(key==='h'){event.preventDefault();toggleHelp();}
+  if(key==='escape'){help.hidden=true;}
+  if(/^[1-5]$/.test(key)){mode(expressions[Number(key)-1]);showTools();}
+});
+window.addEventListener('pointermove',showTools);
+document.addEventListener('fullscreenchange',()=>{
+  document.body.style.cursor=document.fullscreenElement?'none':'';
+});
+setInterval(()=>{
+  if(document.body.dataset.mode==='sleep')return;
+  document.documentElement.style.setProperty('--look-x',(Math.random()-.5)*12+'px');
+  document.documentElement.style.setProperty('--look-y',(Math.random()-.5)*6+'px');
+},3500);
+mode(new URLSearchParams(location.search).get('mode')||'neutral');
+showTools();
+async function liveFace(){
+  while(true){
+    try{
+      const response=await fetch('/face/state',{cache:'no-store',signal:AbortSignal.timeout(1500)});
+      if(response.ok&&automaticFace)mode((await response.json()).expression);
+    }catch(e){}
+    await new Promise(resolve=>setTimeout(resolve,500));
+  }
+}
+if(location.protocol==='https:'||location.protocol==='http:')liveFace();
+</script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+[
+  {
+    "path": "HARVEY_VR/hud_plus/arm_control.py",
+    "origin": "HUD Plus + Media/Headset update, Nov 24-25; matching saved assets",
+    "status": "Saved source",
+    "lines": 96,
+    "sha256": "dba831a1b25231161a8b48fd5a224899749bdec129b346a7216f46dd2ff4c53d"
+  },
+  {
+    "path": "HARVEY_VR/hud_plus/control_service.py",
+    "origin": "HUD Plus + Media/Headset update, Nov 24-25; matching saved assets",
+    "status": "Saved source",
+    "lines": 179,
+    "sha256": "0efa5f461cb21f31f0db06f39d1ae037be234d1f67f4d9f5d1510bb1f9abb887"
+  },
+  {
+    "path": "HARVEY_VR/hud_plus/pwm_feedback.py",
+    "origin": "HUD Plus + Media/Headset update, Nov 24-25; matching saved assets",
+    "status": "Saved source",
+    "lines": 34,
+    "sha256": "edee8bfee1d9e6d14eb53bc7c99bc2515e4b043662df26411727e89354c8007a"
+  },
+  {
+    "path": "HARVEY_VR/hud_plus/robot_features.py",
+    "origin": "HUD Plus + Media/Headset update, Nov 24-25; matching saved assets",
+    "status": "Saved source",
+    "lines": 182,
+    "sha256": "e04c198a1bb38d3b80e4ba92d47a78b179295a6411f65af671265c92c2cb2269"
+  },
+  {
+    "path": "HARVEY_VR/hud_plus/vision_bridge.py",
+    "origin": "HUD Plus + Media/Headset update, Nov 24-25; matching saved assets",
+    "status": "Saved source",
+    "lines": 200,
+    "sha256": "c04216f68055e63ffd4cb0910143a79b3df156d1e8f129ca96573a60cdf3e071"
+  },
+  {
+    "path": "HARVEY_VR/hud_plus/vision_worker.py",
+    "origin": "HUD Plus + Media/Headset update, Nov 24-25; matching saved assets",
+    "status": "Saved source",
+    "lines": 74,
+    "sha256": "23cc56254647160192f6975f221d2d0e7895d6008cae7469a9d7f999f468be1d"
+  },
+  {
+    "path": "HARVEY_VR/hud_plus/voice_api.py",
+    "origin": "HUD Plus + Media/Headset update, Nov 24-25; matching saved assets",
+    "status": "Saved source",
+    "lines": 53,
+    "sha256": "85d16ef0a23c2dd60b26039fe7a5c6450e29bfc8a9e7003a1b9291735ac6c741"
+  },
+  {
+    "path": "HARVEY_VR/hud_plus/harvey_vision_voice.py",
+    "origin": "HUD Plus + Media/Headset update, Nov 24-25; matching saved assets",
+    "status": "Saved source",
+    "lines": 35,
+    "sha256": "1b12dac3ba6f55cdc8c8c0a386938b87a09c377f350526cef9f1cf607b1c4138"
+  },
+  {
+    "path": "HARVEY_VR/hud_plus/harvey_vr.py",
+    "origin": "HUD Plus + Media/Headset update, Nov 24-25; matching saved assets",
+    "status": "Saved source",
+    "lines": 322,
+    "sha256": "3cf15e9bf801c0ed8685c9bf7d267e42db87cc639e057f9157529e149519970a",
+    "upstream_sha256": "4416e5471afe59eba94f7c913569456504d6616ad1ae19c3df71c2e2bc940bf0",
+    "publication_edit": "Removed prototype subnet defaults. Specify --ip for headset access and certificate generation."
+  },
+  {
+    "path": "HARVEY_VR/hud_plus/headset_voice.py",
+    "origin": "HUD Plus + Media/Headset update, Nov 24-25; matching saved assets",
+    "status": "Saved source",
+    "lines": 129,
+    "sha256": "a1287098b8e52835531dad2b50bc956f84caa7cc975258d54dc84e6f633416e7"
+  },
+  {
+    "path": "HARVEY_VR/hud_plus/media_state.py",
+    "origin": "HUD Plus + Media/Headset update, Nov 24-25; matching saved assets",
+    "status": "Saved source",
+    "lines": 97,
+    "sha256": "c88fa039c8a8122058412cfabd12f16ab525d72fb9a49d3ecbbb90e414a3f2c1"
+  },
+  {
+    "path": "HARVEY_VR/hud_plus/pcm-worklet.js",
+    "origin": "HUD Plus + Media/Headset update, Nov 24-25; matching saved assets",
+    "status": "Saved source",
+    "lines": 17,
+    "sha256": "528b9cd086315065fec3b9d60f99c852c2e3a0539c9360d8ebe53f21af1ce130"
+  },
+  {
+    "path": "HARVEY_VR/hud_plus/index.html",
+    "origin": "HUD Plus + Media/Headset update, Nov 24-25; matching saved assets",
+    "status": "Saved source",
+    "lines": 56,
+    "sha256": "4dad5c16ef3af6ac34a67ee2cf150185f52dac4edbb3b7dc5418578c0f2efa03"
+  },
+  {
+    "path": "HARVEY_VR/hud_plus/spectator.html",
+    "origin": "HUD Plus + Media/Headset update, Nov 24-25; matching saved assets",
+    "status": "Saved source",
+    "lines": 55,
+    "sha256": "87b789680a19e6907161ced309d201cd4d2ff909da2e63e588538e0e0750b1c6"
+  },
+  {
+    "path": "HARVEY_VR/hud_plus/face.html",
+    "origin": "HUD Plus + Media/Headset update, Nov 24-25; matching saved assets",
+    "status": "Saved source",
+    "lines": 148,
+    "sha256": "5b4f0cea5b331f6c460d6a0de313f7ef906537605b2798fa6d9899bb03cd5fd9"
+  },
+  {
+    "path": "HARVEY_VR/hud_plus/app.js",
+    "origin": "Saved media app + delivered headset fix v2",
+    "status": "Published patch applied offline",
+    "lines": 462,
+    "sha256": "9dddb4786600c1ceaa674d3fd24a240019c6b6bc07d1271c7cc8059a944cfe17"
+  },
+  {
+    "path": "HARVEY_VR/hud_plus/headset_audio.js",
+    "origin": "Delivered HARVEY_Headset_Voice_Fix.zip v2",
+    "status": "Saved source",
+    "lines": 208,
+    "sha256": "5a7fadfe80e41bfb601a7b1d57010cea12fad96289236c77c0233773680c066b"
+  },
+  {
+    "path": "HARVEY_VR/hud_plus/HARVEY_Both_Arms/HARVEY_Both_Arms.ino",
+    "origin": "User-uploaded HARVEY_Both_Arms.ino, Nov 29; arm PCA channels 0-7",
+    "status": "Saved source",
+    "lines": 121,
+    "sha256": "646f2ce98051426b0a3c405a8758a614539abb9ded2c723e96399c7d0d104ce0"
+  },
+  {
+    "path": "HARVEY_VOICE/harvey_talk.py",
+    "origin": "Reconstructed from later speech-enabled listing in this conversation + delivered vision hooks",
+    "status": "Recovered implementation; formatting condensed; verify against Jetson",
+    "lines": 140,
+    "sha256": "c6f50330038299cc2513d1d58380b4489e19468c3559b1c3f5621c4b73f288bf",
+    "upstream_sha256": "01cc7c2539156ce01a50f3ea526af529eb7e3d4127f0c8068306526388e03a73",
+    "publication_edit": "Replaced device-specific home directory with Path.home()."
+  },
+  {
+    "path": "HARVEY_VOICE/harvey_vision_voice.py",
+    "origin": "HUD Plus voice hooks; placed next to harvey_talk.py for its imports",
+    "status": "Saved source",
+    "lines": 35,
+    "sha256": "1b12dac3ba6f55cdc8c8c0a386938b87a09c377f350526cef9f1cf607b1c4138"
+  },
+  {
+    "path": "HARVEY_FACE/face.py",
+    "origin": "User-uploaded face.py, Dec 4",
+    "status": "Earlier blinking face only; final native state-reactive revision unavailable",
+    "lines": 156,
+    "sha256": "5f6ff0e8e8fb786ed72dd5139d08ce47002f162acc1ae37ce0bb8a9c88f0a6b8"
+  },
+  {
+    "path": "HARVEY_LAUNCHER/harvey_launcher.py",
+    "origin": "Delivered HARVEY_One_Click.zip, Nov 30",
+    "status": "Saved source",
+    "lines": 338,
+    "sha256": "bea2d1e31cd09c251b050c449fdbb38ee967729586919a88bc75bf6179190db0"
+  },
+  {
+    "path": "HARVEY_LAUNCHER/HARVEY_Face_Voice_Bridge.py",
+    "origin": "Delivered HARVEY_One_Click.zip, Nov 30",
+    "status": "Saved source",
+    "lines": 160,
+    "sha256": "c73bfd15d97d802cfc8386f05847107591ab11ae56e8c30244aed7d101a4fad5"
+  },
+  {
+    "path": "HARVEY_LAUNCHER/install.sh",
+    "origin": "Delivered HARVEY_One_Click.zip, Nov 30",
+    "status": "Saved source",
+    "lines": 50,
+    "sha256": "c4c06b97529adbe6398a368ecb61c098a1681bb451b1b0d85920b0e0721ba66a"
+  },
+  {
+    "path": "HARVEY_LAUNCHER/launcher_config.json",
+    "origin": "Delivered HARVEY_One_Click.zip, Nov 30",
+    "status": "Saved source",
+    "lines": 6,
+    "sha256": "05f0a7f70ccc29fb93482a09ff9609ab6000b926e726603f7d99429e24cdbd7d"
+  }
+]

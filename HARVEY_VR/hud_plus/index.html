@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="harvey-token" content="{{HARVEY_TOKEN}}">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HARVEY HUD Plus</title>
+<style>
+a{color:#8eeeff}
+body{background:#07131f;color:#e5f7ff;font:18px system-ui,sans-serif;max-width:920px;margin:24px auto;padding:20px}
+button{background:#62ddfa;color:#07131f;border:0;border-radius:8px;padding:12px 16px;font:700 18px system-ui;cursor:pointer;margin:5px}
+section{padding:14px;border:1px solid #246078;border-radius:10px;margin:15px 0;background:#0b2030}
+h2{font-size:20px;color:#62ddfa;margin:0 0 10px}#hold{background:#ffb078}#hold.latched{background:#ff715b;color:#170700}
+#event{color:#ffcf91;min-height:1.5em}#robotState,#targetState{color:#62ddfa}code{color:#b0eeff}
+select{font:18px system-ui;padding:12px;background:#20334b;color:white;border-radius:8px;border:1px solid #6b809b;margin:6px 8px 12px 0}label{display:inline-block}button:disabled{opacity:.5}
+#preview{width:100%;max-width:640px;background:#000;border-radius:10px}#xr{display:none}li{margin:10px 0}#status{color:#62ddfa}small{color:#c4cddd}
+</style>
+<h1>HARVEY // HUD PLUS</h1>
+<p>Your surroundings + smaller robot camera + live object targets</p>
+<p><a href="/face" target="_blank" rel="noopener">Open HARVEY face</a> · <a href="/spectator" target="_blank" rel="noopener">Open spectator view</a></p>
+<canvas id="preview" width="640" height="360"></canvas>
+<p id="camera">Connecting to camera...</p><p id="vision">Object recognition starting...</p>
+<p id="robotState">Connecting to robot status...</p>
+<section><h2>Hold and target controls</h2>
+<button id="hold">HOLD ALL</button><button id="resume">Request resume</button>
+<button id="nextTarget">Next target</button><button id="clearTarget">Clear target</button><button id="describe">Describe objects (text)</button>
+<p id="targetState">No target selected</p>
+<p><b>In headset:</b> right <b>B</b> holds both arms; right <b>A</b> requests resume after both front triggers are released in view. Left thumbstick click cycles targets; right thumbstick click changes HUD size.</p></section>
+<div><label>View<br><select id="viewMode"><option value="immersive-ar">Passthrough + camera HUD</option><option value="immersive-vr">Full VR camera view</option></select></label>
+<label>HUD position<br><select id="hudPosition"><option value="center">Lower center</option><option value="left">Lower left</option><option value="right">Lower right</option></select></label></div>
+<p><label>HUD size <input id="hudSize" type="range" min="0.35" max="1.0" step="0.05" value="0.55"></label>
+<label><input id="shareHud" type="checkbox"> Share HUD panel with spectators</label></p>
+<button id="start" disabled>Checking headset support...</button>
+<p><label><input id="reticle" type="checkbox" checked> Camera reticle</label> <label><input id="scan" type="checkbox" checked> Scan animation</label></p>
+<p id="status">Support each arm before its first activation.</p>
+<section><h2>Quest microphone and speakers</h2>
+<p>Enable audio here and allow microphone access. In the headset, hold <b>left X</b> to talk, then release to send. Talking latches HOLD ALL. Replies play through the Quest's current audio output.</p>
+<button id="enableHeadsetAudio">Enable headset microphone + audio</button><button id="disableHeadsetAudio">Disable microphone</button>
+<button id="talkHeadset" disabled>Hold to talk (page test)</button>
+<p id="headsetVoiceStatus">Headset microphone off.</p><p id="headsetTranscript"></p><p id="headsetReply"></p>
+<p>Start headset_voice.py in your usual voice venv on the Jetson. Do not run the old microphone-recording loop at the same time.</p></section>
+<section><h2>Small demo gestures</h2>
+<p>First manually enable the selected arm once, then release the triggers. Test with the arm supported and its path clear. Grippers keep their current grip.</p>
+<label>Arm <select id="gestureSide"><option value="right">Right</option><option value="left">Left</option></select></label>
+<button data-gesture="greeting">Prepare greeting</button><button data-gesture="present">Prepare present</button><button data-gesture="rest">Prepare return to rest</button>
+<button id="confirmGesture" disabled>Confirm prepared gesture</button><button id="cancelGesture">Cancel gesture</button>
+<p>After confirmation, enter the HUD, release both front triggers in view, then hold only the selected arm's trigger. Releasing it cancels. Completion latches hold; request resume to return to manual control.</p>
+</section><p id="event"></p>
+<ol>
+<li>Left controller controls the left arm. Right controller controls the right arm.</li>
+<li>Hold the front trigger to enable its arm. Side grip closes the gripper while that trigger is held.</li>
+<li>Move forward/outward for shoulders; tilt the controller nose upward for elbow bend.</li>
+<li>First activation commands the rest pose. Keep the robot supported and arm paths clear.</li>
+</ol>
+<p><small>Selected targets are visual highlights, not automatic grasp coordinates. Connection/camera loss holds the arms. Hold retains servo power; it is not a power disconnect. PWM reports are servo outputs, not encoder measurements. Release both triggers before resuming; the next trigger captures a new reference and commands rest.</small></p>
+<canvas id="xr"></canvas><script src="/app.js"></script><script src="/headset_audio.js"></script>
+</html>
